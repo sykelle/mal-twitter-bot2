@@ -1,0 +1,21 @@
+```yaml
+name: Keep MAL Bot Alive
+on:
+  schedule:
+    - cron: '*/25 * * * *'  # Every 25 minutes
+  workflow_dispatch:  # Allow manual triggers
+
+jobs:
+  ping-bot:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping MAL Twitter Bot
+        run: |
+          # Replace YOUR_REPLIT_WEBVIEW_URL_HERE with your actual URL
+          curl -f "YOUR_REPLIT_WEBVIEW_URL_HERE" || echo "Bot may be sleeping - this is normal"
+          
+      - name: Log status
+        run: |
+          echo "Ping attempt completed at $(date)"
+          echo "This workflow runs every 25 minutes to keep your bot active"
+```
